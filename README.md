@@ -21,6 +21,18 @@ cargo run --locked -- fixtures/competing.json --format json > target/report.json
 
 Open `report.html` locally. Click an evidence ID to highlight its row in the timeline. Collapse a finding’s next check to focus on the other one.
 
+## Reproduce two Kubernetes incidents
+
+The [checkout lab](lab/README.md) runs a Rust service in a disposable kind cluster. Two rollouts produce HTTP 503s. One holds the only connection to a price store. The other crashes the store. The runner checks Prometheus and Kubernetes evidence for each diagnosis, rolls back and verifies recovery.
+
+```sh
+# Replay a captured incident without Docker
+cargo run --locked -- lab/evidence/crash/incident.json
+
+# Run both faults on Linux x86-64 with local Docker
+./lab/linux.sh
+```
+
 ## How the investigation works
 
 1. Validate the snapshot and isolate the selected service. Sort events by relative time and ID.

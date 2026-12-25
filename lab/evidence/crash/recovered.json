@@ -1,0 +1,65 @@
+{
+  "service": "checkout",
+  "events": [
+    {
+      "id": "release_6",
+      "service": "checkout",
+      "seconds": -39,
+      "signal": "deployment"
+    },
+    {
+      "id": "http_5xx_percent_30",
+      "service": "checkout",
+      "seconds": -30,
+      "signal": {
+        "http5xx_percent": 0.0
+      }
+    },
+    {
+      "id": "pool_used_percent_30",
+      "service": "checkout",
+      "seconds": -30,
+      "signal": {
+        "pool_used_percent": 0.0
+      }
+    },
+    {
+      "id": "http_5xx_percent_15",
+      "service": "checkout",
+      "seconds": -15,
+      "signal": {
+        "http5xx_percent": 0.0
+      }
+    },
+    {
+      "id": "pool_used_percent_15",
+      "service": "checkout",
+      "seconds": -15,
+      "signal": {
+        "pool_used_percent": 0.0
+      }
+    },
+    {
+      "id": "release_7",
+      "service": "checkout",
+      "seconds": -12,
+      "signal": "deployment"
+    },
+    {
+      "id": "http_5xx_percent_0",
+      "service": "checkout",
+      "seconds": 0,
+      "signal": {
+        "http5xx_percent": 0.0
+      }
+    },
+    {
+      "id": "pool_used_percent_0",
+      "service": "checkout",
+      "seconds": 0,
+      "signal": {
+        "pool_used_percent": 0.0
+      }
+    }
+  ]
+}
