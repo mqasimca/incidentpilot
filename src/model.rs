@@ -28,7 +28,8 @@ pub fn validate(report: &Report, review: Review) -> Result<Review, &'static str>
     }
 }
 
-#[derive(Clone, Copy, clap::ValueEnum)]
+#[derive(Clone, Copy, clap::ValueEnum, Serialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Provider {
     Local,
     Openai,
@@ -61,9 +62,8 @@ fn projection(report: &Report) -> serde_json::Value {
     json!({"timeline":events,"hypotheses":findings})
 }
 
-fn parse(
+pub(crate) fn decode(
     provider: Provider,
-    report: &Report,
     v: &serde_json::Value,
 ) -> Result<Review, Box<dyn std::error::Error>> {
     let content = match provider {
@@ -85,7 +85,15 @@ fn parse(
         _ => None,
     }
     .ok_or("missing or incomplete review")?;
-    let mut review: Review = serde_json::from_str(content).map_err(|_| "invalid review JSON")?;
+    serde_json::from_str(content).map_err(|_| "invalid review JSON".into())
+}
+
+fn parse(
+    provider: Provider,
+    report: &Report,
+    v: &serde_json::Value,
+) -> Result<Review, Box<dyn std::error::Error>> {
+    let mut review = decode(provider, v)?;
     if !matches!(provider, Provider::Local) {
         for id in &mut review.evidence {
             let i = id
@@ -107,7 +115,7 @@ fn parse(
 fn build_request(
     client: &Client,
     provider: Provider,
-    report: &Report,
+    prompt: (&str, String),
     model: &str,
     port: u16,
     key: &str,
@@ -117,29 +125,29 @@ fn build_request(
             .post(format!("http://127.0.0.1:{port}/v1/chat/completions"))
             .json(&json!({
                 "model":model, "temperature":0, "max_tokens":192,
-                "messages":[{"role":"system","content":SYSTEM},
-                            {"role":"user","content":serde_json::to_string(report)?}]
+                "messages":[{"role":"system","content":prompt.0},
+                            {"role":"user","content":prompt.1}]
             })),
         Provider::Openai => client
             .post("https://api.openai.com/v1/responses")
             .bearer_auth(key)
-            .json(&json!({"model":model,"store":false,"instructions":SYSTEM,
-                          "input":projection(report).to_string(),"max_output_tokens":1024})),
+            .json(&json!({"model":model,"store":false,"instructions":prompt.0,
+                          "input":prompt.1,"max_output_tokens":1024})),
         Provider::Anthropic => client
             .post("https://api.anthropic.com/v1/messages")
             .header("x-api-key", key)
             .header("anthropic-version", "2023-06-01")
-            .json(&json!({"model":model,"system":SYSTEM,"max_tokens":512,
-                          "messages":[{"role":"user","content":projection(report).to_string()}]})),
+            .json(&json!({"model":model,"system":prompt.0,"max_tokens":512,
+                          "messages":[{"role":"user","content":prompt.1}]})),
     })
 }
 
-pub fn request(
-    report: &Report,
+pub(crate) fn send(
+    prompt: (&str, String),
     model: &str,
     port: u16,
     provider: Provider,
-) -> Result<Review, Box<dyn std::error::Error>> {
+) -> Result<serde_json::Value, Box<dyn std::error::Error>> {
     let client = Client::builder()
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
@@ -150,12 +158,26 @@ pub fn request(
         Provider::Openai => std::env::var("OPENAI_API_KEY")?,
         Provider::Anthropic => std::env::var("ANTHROPIC_API_KEY")?,
     };
-    let req = build_request(&client, provider, report, model, port, &key)?;
+    let req = build_request(&client, provider, prompt, model, port, &key)?;
     let response = req.send()?.error_for_status()?;
     if !response.status().is_success() {
         return Err("model request rejected".into());
     }
     let envelope = serde_json::from_reader(response.take(65536))?;
+    Ok(envelope)
+}
+
+pub fn request(
+    report: &Report,
+    model: &str,
+    port: u16,
+    provider: Provider,
+) -> Result<Review, Box<dyn std::error::Error>> {
+    let input = match provider {
+        Provider::Local => serde_json::to_string(report)?,
+        _ => projection(report).to_string(),
+    };
+    let envelope = send((SYSTEM, input), model, port, provider)?;
     parse(provider, report, &envelope)
 }
 
@@ -173,7 +195,15 @@ mod tests {
         let openai = json!({"status":"completed","output":[{"type":"reasoning"},{"type":"message","content":[{"type":"output_text","text":reply}]}]});
         let claude = json!({"stop_reason":"end_turn","content":[{"type":"text","text":reply}]});
         for (p, v) in [(Provider::Openai, openai), (Provider::Anthropic, claude)] {
-            let req = build_request(&Client::new(), p, &r, "example", 0, "test-value")?.build()?;
+            let req = build_request(
+                &Client::new(),
+                p,
+                (SYSTEM, payload.clone()),
+                "example",
+                0,
+                "test-value",
+            )?
+            .build()?;
             let body = std::str::from_utf8(
                 req.body()
                     .and_then(|b| b.as_bytes())

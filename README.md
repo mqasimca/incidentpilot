@@ -33,6 +33,17 @@ cargo run --locked -- lab/evidence/crash/incident.json
 ./lab/linux.sh
 ```
 
+## Can a model cite real events and still get the cause wrong?
+
+In a [blind replay study](docs/benchmarks/README.md), a local model blamed a restart that happened **one second after** the first HTTP error spike. It made the same mistake in all three rounds. The event existed, but its timing ruled it out.
+
+Replay the eight-case rules baseline or check the saved comparisons without a model or API key.
+
+```sh
+cargo run --locked -- bench
+cargo run --locked -- compare docs/benchmarks/*.json
+```
+
 ## How the investigation works
 
 1. Validate the snapshot and isolate the selected service. Sort events by relative time and ID.

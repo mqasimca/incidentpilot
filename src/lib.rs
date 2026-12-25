@@ -1,4 +1,5 @@
 //! Read-only collection, deterministic triage and optional model review.
+pub mod benchmark;
 pub mod collect;
 pub mod evaluate;
 pub mod mcp;

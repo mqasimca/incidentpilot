@@ -1,0 +1,431 @@
+{
+  "correct": 24,
+  "correct_with_exact_citations": 12,
+  "estimated_usd": null,
+  "exact": 24,
+  "input_tokens": null,
+  "input_usd_per_million": null,
+  "invalid_responses": 0,
+  "latency_us": {
+    "p50": 0.46,
+    "p95": 1.04
+  },
+  "model": null,
+  "output_tokens": null,
+  "output_usd_per_million": null,
+  "positive_cases": 12,
+  "provider": "rules",
+  "results": [
+    {
+      "case": "pool",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 8.84,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "crash",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.71,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "healthy",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.46,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "recovered",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.53,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "missing_timeout",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.46,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "late_restart",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.39,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "pool_with_late_restart",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.67,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "crash_with_timeout",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.64,
+      "output_tokens": null,
+      "round": 1
+    },
+    {
+      "case": "pool",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.59,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "crash",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.46,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "healthy",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.32,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "recovered",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.45,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "missing_timeout",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.33,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "late_restart",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.34,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "pool_with_late_restart",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.69,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "crash_with_timeout",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.58,
+      "output_tokens": null,
+      "round": 2
+    },
+    {
+      "case": "pool",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 1.04,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "crash",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.47,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "healthy",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.26,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "recovered",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.42,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "missing_timeout",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.33,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "late_restart",
+      "choice": "abstain",
+      "cited_ids": [],
+      "correct": true,
+      "exact": true,
+      "expected": "abstain",
+      "expected_ids": [],
+      "input_tokens": null,
+      "latency_us": 0.4,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "pool_with_late_restart",
+      "choice": "pool_saturation",
+      "cited_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "pool_saturation",
+      "expected_ids": [
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.66,
+      "output_tokens": null,
+      "round": 3
+    },
+    {
+      "case": "crash_with_timeout",
+      "choice": "rollout_crash",
+      "cited_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "correct": true,
+      "exact": true,
+      "expected": "rollout_crash",
+      "expected_ids": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "input_tokens": null,
+      "latency_us": 0.56,
+      "output_tokens": null,
+      "round": 3
+    }
+  ],
+  "rounds": 3,
+  "suite": "checkout-v1",
+  "total": 24
+}

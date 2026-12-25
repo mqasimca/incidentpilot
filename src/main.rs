@@ -1,5 +1,5 @@
 use clap::{Parser, Subcommand, ValueEnum};
-use incidentpilot::{collect, evaluate, investigate, mcp, model, report};
+use incidentpilot::{benchmark, collect, evaluate, investigate, mcp, model, report};
 use std::{
     fs::File,
     io::Read,
@@ -48,6 +48,13 @@ enum Action {
     Mcp,
     /// Score exact hypotheses and evidence on the built-in synthetic cases
     Eval,
+    /// Diagnose eight blinded lab cases and score decisions and citations
+    Bench(benchmark::Options),
+    /// Verify saved benchmark reports and compare them as Markdown
+    Compare {
+        #[arg(required = true)]
+        reports: Vec<PathBuf>,
+    },
     /// Emit a snapshot from loopback Prometheus and optionally kubectl proxy
     Collect {
         #[arg(long)]
@@ -68,6 +75,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
     match args.command {
         Some(Action::Mcp) => return Ok(mcp::serve()?),
+        Some(Action::Compare { reports }) => {
+            print!("{}", benchmark::compare(&reports)?);
+            return Ok(());
+        }
+        Some(Action::Bench(options)) => {
+            let result = benchmark::run(&options)?;
+            println!("{}", serde_json::to_string_pretty(&result)?);
+            if result["invalid_responses"] != 0 {
+                return Err("invalid benchmark responses".into());
+            }
+            return Ok(());
+        }
         Some(Action::Eval) => {
             let score = evaluate::run()?;
             println!("{}", serde_json::to_string_pretty(&score)?);
