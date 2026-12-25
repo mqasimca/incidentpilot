@@ -1,11 +1,14 @@
-//! Offline incident triage. No action executor or cluster credentials.
+//! Read-only collection, deterministic triage and optional model review.
+pub mod collect;
+pub mod evaluate;
+pub mod mcp;
 pub mod model;
 pub mod report;
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Snapshot {
     pub service: String,

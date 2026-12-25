@@ -22,8 +22,8 @@ fn status(r: &Report) -> &'static str {
 fn review(r: &Report) -> String {
     match &r.review {
         None => "Rule-based analysis".to_string(),
-        Some(v) if v.choice == "abstain" => "Local model abstained".to_string(),
-        Some(v) => format!("Local model priority · {}", v.choice),
+        Some(v) if v.choice == "abstain" => "Model abstained".to_string(),
+        Some(v) => format!("Model priority · {}", v.choice),
     }
 }
 

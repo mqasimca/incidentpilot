@@ -6,12 +6,15 @@ Investigate a service incident from a local JSON snapshot. This Rust CLI builds 
 
 ![IncidentPilot shows both hypotheses and highlights the pool usage event cited by the first finding](docs/report.png)
 
+[Collect live telemetry](docs/integrations.md#live-telemetry) · [Review with OpenAI or Anthropic](docs/integrations.md#hosted-review) · [Connect MCP](docs/integrations.md#mcp) · [Evaluate the rules](docs/integrations.md#evaluation)
+
 ## Try the incident
 
 Use current stable Rust. The first build downloads dependencies. The default investigation needs no network, credentials or model.
 
 ```sh
 cargo run --locked -- fixtures/competing.json
+cargo run --locked -- eval
 cargo run --locked -- fixtures/competing.json --format html > report.html
 cargo run --locked -- fixtures/competing.json --format json > target/report.json
 ```
@@ -39,7 +42,7 @@ See [the competing incident](fixtures/competing.json). A snapshot contains a `se
 | Deployment history | `"deployment"` |
 | Kubernetes pod state | `"crash_loop"` |
 
-These are normalized inputs. Live collectors, direct Prometheus queries and Kubernetes access are outside this first version. JSON output uses `schema_version: 1`, with findings under `hypotheses` and evidence IDs referencing `timeline`.
+These are normalized inputs. The optional `collect` command converts Prometheus range queries and Kubernetes observations to this same format. JSON output uses `schema_version: 1`, with findings under `hypotheses` and evidence IDs referencing `timeline`.
 
 ## Optional local model review
 
@@ -49,7 +52,7 @@ With a trusted local chat server running, substitute its model alias and port.
 cargo run --locked -- fixtures/competing.json --model reviewer --port 8080 --format json
 ```
 
-The CLI sends the scoped report to `http://127.0.0.1:8080/v1/chat/completions` only when you pass a model and findings exist. Proxies and redirects are disabled. Check how your server logs or forwards requests before using sensitive data.
+With the default local provider, the CLI sends the scoped report to `http://127.0.0.1:8080/v1/chat/completions` only when you pass a model and findings exist. Proxies and redirects are disabled. Check how your server logs or forwards requests before using sensitive data.
 
 The model may select a finding by key and copy its exact evidence list, or abstain. Invalid responses fail the command. Omit `--model` to run the deterministic analysis alone. A valid citation list proves that the references exist, not that the selected cause is correct.
 
