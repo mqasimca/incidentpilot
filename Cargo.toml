@@ -1,0 +1,19 @@
+[package]
+name = "incidentpilot"
+version = "0.1.0"
+edition = "2024"
+description = "Investigate incidents from local telemetry with traceable evidence"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json"] }

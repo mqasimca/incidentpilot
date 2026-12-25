@@ -1,0 +1,10 @@
+{
+  "service": "checkout",
+  "events": [
+    {"id": "m1", "service": "checkout", "seconds": -180, "signal": {"http5xx_percent": 0.3}},
+    {"id": "d2", "service": "catalog", "seconds": -155, "signal": "deployment"},
+    {"id": "d1", "service": "checkout", "seconds": -120, "signal": "deployment"},
+    {"id": "k2", "service": "checkout", "seconds": 23, "signal": "crash_loop"},
+    {"id": "m3", "service": "checkout", "seconds": 0, "signal": {"http5xx_percent": 12.4}}
+  ]
+}
